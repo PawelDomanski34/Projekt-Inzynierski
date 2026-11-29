@@ -116,10 +116,10 @@ tabele_pareto <- wszystkie_tabele(wyniki_symulacji_pareto,"pareta")
 
 for (nazwa in names(tabele_gb2)) {
   tabela <- tabele_gb2[[nazwa]]
-  write.csv(tabela, file = file.path("results_eksp1", paste0(nazwa, "_gb2.csv")))
+  write.csv(tabela, file = file.path("tables_eksp1", paste0(nazwa, "_gb2.csv")))
 }
 
 for (nazwa in names(tabele_pareto)) {
   tabela <- tabele_pareto[[nazwa]]
-  write.csv(tabela, file = file.path("results_eksp1", paste0(nazwa, "_pareto.csv")))
+  write.csv(tabela, file = file.path("tables_eksp1", paste0(nazwa, "_pareto.csv")))
 }
