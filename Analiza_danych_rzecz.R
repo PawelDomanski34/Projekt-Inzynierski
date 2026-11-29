@@ -48,7 +48,7 @@ tabela <- data.frame(p1=round(p1,3),
                      p2=round(p2,3),
                      g2=round(gb2_g2,3))
 
-write.csv(tabela, file = file.path("results_dane_rzecz", "gb2_dane_rzecz.csv"))
+write.csv(tabela, file = file.path("tables_dane_rzecz", "gb2_dane_rzecz.csv"))
 
 #implementacja testu chi^2 Pearson
 test_chi_2_pearson <- function(p,g,n,liczba_param){
@@ -66,7 +66,7 @@ p_value_40_50 <- test_chi_2_pearson(p2,gb2_g2,sum(tab[,2]),4)
 wiek <- c("[30,39]", "[40,50]")
 n <- c(sum(tab[,1]),sum(tab[,2]))
 tabela2 <- data.frame(Wiek=wiek,p_value=c(p_value_30_39,p_value_40_50),n=n)
-write.csv(tabela2, file = file.path("results_dane_rzecz", "dane_rzecz_p_value.csv"))
+write.csv(tabela2, file = file.path("tables_dane_rzecz", "dane_rzecz_p_value.csv"))
 
 krzywe_1 <- qZI_qDI(gb2_p1$par,"gb2")
 krzywe_2 <- qZI_qDI(gb2_p2$par,"gb2")
@@ -75,7 +75,7 @@ qDI <- c(krzywe_1[2],krzywe_2[2])
 
 tabela3 <- data.frame(Wiek=wiek,qZI=round(qZI,3),qDI=round(qDI,3))
 
-write.csv(tabela3, file = file.path("results_dane_rzecz", "dane_rzecz_qZI_qDI.csv"))
+write.csv(tabela3, file = file.path("tables_dane_rzecz", "dane_rzecz_qZI_qDI.csv"))
 
 #Tworzenie wykresów
 
