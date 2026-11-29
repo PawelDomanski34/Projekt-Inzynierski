@@ -54,7 +54,7 @@ Scenariusze_gb2 <- list(
 )
 
 wyniki_symulacji_gb2 <- symulacje(Scenariusze_gb2,M = 1000)
-write.csv(wyniki_symulacji_gb2,file = file.path("results_eskp1", "wyniki_symulacji_gb2.csv"))
+write.csv(wyniki_symulacji_gb2,file = file.path("results_eksp1", "wyniki_symulacji_gb2.csv"))
 
 Scenariusze_pareto <- list(
   list(n = 50, k = 10, par = c(alpha = 0.5, x_m = 1), rozklad = "pareta", label = "Pareto_ciężki_ogon"),
@@ -78,4 +78,4 @@ Scenariusze_pareto <- list(
 )
 
 wyniki_symulacji_pareto <- symulacje(Scenariusze_pareto, M = 10000)
-write.csv(wyniki_symulacji_pareto,file = file.path("results_eskp1", "wyniki_symulacji_pareto.csv"))
+write.csv(wyniki_symulacji_pareto,file = file.path("results_eksp1", "wyniki_symulacji_pareto.csv"))
