@@ -1,2 +1,2 @@
-# Projekt-In-ynierski
+# Projekt-Inżynierski
 Projekt Inżynierski dotyczący analizy danych zgrupowanych
