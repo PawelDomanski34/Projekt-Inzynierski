@@ -35,3 +35,15 @@ ggplot2==4.0.3
 gt==1.4.0
 
 ```
+
+## 4. Odtwarzanie wyników
+
+Aby odtworzyć wyniki 1 eksperymentu należy...
+
+Aby odtworzyć wyniki 2 eksperymentu należy wykonać skrypty w danej kolejności:
+- Funkcje_2.R,
+- Symulacja_2.R,
+- Agregowanie_2.R,
+- wykresy_tabele_2.R.
+
+Aby odtworzyć wyniki analizy danych rzeczywistych...
