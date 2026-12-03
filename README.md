@@ -26,9 +26,7 @@ Repozytorium zawiera kod źródłowy, wyniki badań symulacyjnych oraz skrypty w
 │
 ├── Analiza_danych_rzecz.R           # Przeprowadzona analiza dla danych rzeczywistych wraz z tworzeniem tabel i wykresów
 ├── tables_dane_rzecz/               # Tabele wygenerowane w pliku Analiza_danych_rzecz.R
-├── figures_dane_rzecz/              # Wykres wygenerowany w pliku Analiza_danych_rzecz.R
-│
-└── requirements.txt
+└── figures_dane_rzecz/              # Wykres wygenerowany w pliku Analiza_danych_rzecz.R
 ```
 
 ---
