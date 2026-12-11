@@ -5,7 +5,7 @@ dane <- PSID
 dane <- subset(dane, hours >= 1000 & educatn %in% c(16, 17))
 dane$earnings <- dane$earnings/1000
 
-granice <- c(5,10,15,20,25,30,40,50,70)
+granice <- c(5, 10, 15, 20, 25, 30, 40, 50, 70)
 
 liczności <- tabulate(findInterval(dane$earnings, granice) + 1, nbins = length(granice) + 1)
 
@@ -35,18 +35,18 @@ dane <- dane[,c("earnings","age")]
 tabelka <- as.data.frame(table(dane))
 
 tab<-xtabs(Freq~earnings+age,data=tabelka)
-p1 <- tab[,1]/ sum(tab[,1])
-p2 <- tab[,2]/ sum(tab[,2])
+p1 <- tab[, 1] / sum(tab[, 1])
+p2 <- tab[, 2] / sum(tab[, 2])
 
-gb2_p1 <- estymacja(p1,granice,metoda = "PEARSON",rozklad = "gb2")
-gb2_p2 <- estymacja(p2,granice,metoda = "PEARSON",rozklad = "gb2")
-gb2_g1 <- prawd_grup(gb2_p1$par,granice,"gb2")
-gb2_g2 <- prawd_grup(gb2_p2$par,granice,"gb2")
+gb2_p1 <- estymacja(p1,granice,metoda = "PEARSON", rozklad = "gb2")
+gb2_p2 <- estymacja(p2,granice,metoda = "PEARSON", rozklad = "gb2")
+gb2_g1 <- prawd_grup(gb2_p1$par, granice, "gb2")
+gb2_g2 <- prawd_grup(gb2_p2$par, granice, "gb2")
 
-tabela <- data.frame(p1=round(p1,3),
-                     g1=round(gb2_g1,3),
-                     p2=round(p2,3),
-                     g2=round(gb2_g2,3))
+tabela <- data.frame(p1 = round(p1, 3),
+                     g1 = round(gb2_g1, 3),
+                     p2 = round(p2, 3),
+                     g2 = round(gb2_g2, 3))
 
 write.csv(tabela, file = file.path("tables_dane_rzecz", "gb2_dane_rzecz.csv"))
 
@@ -68,19 +68,19 @@ n <- c(sum(tab[,1]),sum(tab[,2]))
 tabela2 <- data.frame(Wiek=wiek,p_value=c(p_value_30_39,p_value_40_50),n=n)
 write.csv(tabela2, file = file.path("tables_dane_rzecz", "dane_rzecz_p_value.csv"))
 
-krzywe_1 <- qZI_qDI(gb2_p1$par,"gb2")
-krzywe_2 <- qZI_qDI(gb2_p2$par,"gb2")
-qZI <- c(krzywe_1[1],krzywe_2[1])
-qDI <- c(krzywe_1[2],krzywe_2[2])
+krzywe_1 <- qZI_qDI(gb2_p1$par, "gb2")
+krzywe_2 <- qZI_qDI(gb2_p2$par, "gb2")
+qZI <- c(krzywe_1[1], krzywe_2[1])
+qDI <- c(krzywe_1[2], krzywe_2[2])
 
-tabela3 <- data.frame(Wiek=wiek,qZI=round(qZI,3),qDI=round(qDI,3))
+tabela3 <- data.frame(Wiek = wiek, qZI = round(qZI, 3), qDI = round(qDI, 3))
 
 write.csv(tabela3, file = file.path("tables_dane_rzecz", "dane_rzecz_qZI_qDI.csv"))
 
 #Tworzenie wykresów
 
-krzywe_30_39 <- krzywe(gb2_p1$par,"gb2",N=1000)
-krzywe_40_50 <- krzywe(gb2_p2$par,"gb2",N=1000)
+krzywe_30_39 <- krzywe(gb2_p1$par, "gb2", N=1000)
+krzywe_40_50 <- krzywe(gb2_p2$par, "gb2", N=1000)
 p <- (1:1000) / 1000
 
 library(ggplot2)
