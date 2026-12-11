@@ -1,7 +1,7 @@
 wyniki_symulacji_gb2 <- read.csv("results_eksp1/wyniki_symulacji_gb2.csv")
 wyniki_symulacji_pareto <- read.csv("results_eksp1/wyniki_symulacji_pareto.csv")
 
-tabela_wynikow <- function(wyniki, kolumna, fun = mean, skala = 1,wersja="podstawowa") {
+tabela_wynikow <- function(wyniki, kolumna, fun = mean, skala = 1, wersja="podstawowa") {
   KOLEJNOSC <- c("HD", "JSD", "KLD", "PD", "PEARSON") 
   v <- as.numeric(wyniki[[kolumna]])
   v[!is.finite(v)] <- NA
@@ -61,16 +61,16 @@ wszystkie_tabele <- function(wyniki,rozklad) {
   gini_k <- subset(porownanie_k, !is.na(Gini_true))
   
   #porównanie dla różnych n
-  MSE_qZI_n   = tabela_wynikow(porownanie_n, "qZI_blad2", skala = 1000,wersja = "qZI")
-  MSE_qDI_n   = tabela_wynikow(porownanie_n, "qDI_blad2", skala = 1000,wersja = "qDI")
-  MSE_Gini_n  = tabela_wynikow(gini_n, "Gini_blad2", skala = 1000,wersja = "Gini")
+  MSE_qZI_n   = tabela_wynikow(porownanie_n, "qZI_blad2", skala = 1000, wersja = "qZI")
+  MSE_qDI_n   = tabela_wynikow(porownanie_n, "qDI_blad2", skala = 1000, wersja = "qDI")
+  MSE_Gini_n  = tabela_wynikow(gini_n, "Gini_blad2", skala = 1000, wersja = "Gini")
   MISE_qZ_n   = tabela_wynikow(porownanie_n, "ISE_qZ", skala = 1000)
   MISE_qD_n   = tabela_wynikow(porownanie_n, "ISE_qD", skala = 1000)
   
   #porównanie dla różnych k
-  MSE_qZI_k   = tabela_wynikow(porownanie_k, "qZI_blad2", skala = 1000,wersja = "qZI")
-  MSE_qDI_k   = tabela_wynikow(porownanie_k, "qDI_blad2", skala = 1000,wersja = "qDI")
-  MSE_Gini_k  = tabela_wynikow(gini_k, "Gini_blad2", skala = 1000,wersja = "Gini")
+  MSE_qZI_k   = tabela_wynikow(porownanie_k, "qZI_blad2", skala = 1000, wersja = "qZI")
+  MSE_qDI_k   = tabela_wynikow(porownanie_k, "qDI_blad2", skala = 1000, wersja = "qDI")
+  MSE_Gini_k  = tabela_wynikow(gini_k, "Gini_blad2", skala = 1000, wersja = "Gini")
   MISE_qZ_k   = tabela_wynikow(porownanie_k, "ISE_qZ", skala = 1000)
   MISE_qD_k   = tabela_wynikow(porownanie_k, "ISE_qD", skala = 1000)
   
@@ -97,8 +97,8 @@ wszystkie_tabele <- function(wyniki,rozklad) {
   if(rozklad=="pareta"){
     alpha_brzeg_gora      = tabela_wynikow(wyniki, "alpha_brzeg_gora", skala = 100)  
     alpha_brzeg_dol       = tabela_wynikow(wyniki, "alpha_brzeg_dol", skala = 100)
-    x_m_brzeg_gora      = tabela_wynikow(wyniki, "x_m_brzeg_gora", skala = 100)   
-    x_m_brzeg_dol       = tabela_wynikow(wyniki, "x_m_brzeg_dol", skala = 100)
+    x_m_brzeg_gora        = tabela_wynikow(wyniki, "x_m_brzeg_gora", skala = 100)   
+    x_m_brzeg_dol         = tabela_wynikow(wyniki, "x_m_brzeg_dol", skala = 100)
     
     tabele <- list(MSE_qZI_n = MSE_qZI_n,MSE_qDI_n = MSE_qDI_n,
                    MSE_Gini_n = MSE_Gini_n,MISE_qZ_n = MISE_qZ_n,MISE_qD_n = MISE_qD_n,
