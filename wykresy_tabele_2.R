@@ -26,7 +26,7 @@ rysuj_boxplot <- function(dane, a) {
       color = "red",
       linewidth = 0.8
     ) +
-    facet_wrap(~ n, ncol = 2) +
+    facet_wrap(~ n, ncol = 2, scales = "free_y") +
     labs(
       x = "Liczba grup k",
       y = expression(hat(alpha)),
@@ -35,7 +35,8 @@ rysuj_boxplot <- function(dane, a) {
     theme_minimal() +
     theme(
       plot.title = element_text(face = "bold"),
-      legend.position = "none"
+      legend.position = "none",
+      strip.text = element_text(size = 14, face = "bold")
     )
   
   return(wykres)
@@ -65,8 +66,8 @@ rysuj_tabele_var <- function(dane, a) {
     mutate(
       metoda = ifelse(
         liczba_grup == 0,
-        "ML - pełna próba",
-        paste("KLD -", liczba_grup, "grup")
+        "ML --- pełna próba",
+        paste("KLD ---", liczba_grup, "grup")
       )
     ) %>%
     select(
@@ -120,8 +121,8 @@ rysuj_tabele_bw <- function(dane, a) {
     mutate(
       metoda = ifelse(
         liczba_grup == 0,
-        "ML - pełna próba",
-        paste("KLD -", liczba_grup, "grup")
+        "ML --- pełna próba",
+        paste("KLD ---", liczba_grup, "grup")
       )
     ) %>%
     select(
@@ -251,7 +252,5 @@ for (k in c(5, 7, 10)) {
     paste0("tables_2/prawdopodobienstwa_k", k, ".tex")
   )
 }
-
-
 
 
