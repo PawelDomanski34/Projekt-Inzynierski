@@ -4,13 +4,12 @@ library(MSCquartets)
 library(parallel)
 
 # funkcje dla rozkładu Pareto
-rpareto  <- function(n, alpha, x_m) x_m * runif(n)^(-1 / alpha)
-qpareto   <- function(p, alpha, x_m) x_m * (1 - p)^(-1 / alpha)
-ppareto <- function(x, alpha, x_m) ifelse(x < x_m, 0, 1 - (x_m / x)^alpha)
+rpareto <- function(n, alpha, x_m) x_m * runif(n)^(-1/alpha)
+qpareto <- function(p, alpha, x_m) x_m * (1 - p)^(-1/alpha)
+ppareto <- function(x, alpha, x_m) ifelse(x < x_m, 0, 1 - (x_m/x)^alpha)
 
 
 granice_grup <- function(par, k,rozklad) {
-  
   probs <- seq(0, 1, length.out = k + 1)
   
   if(rozklad=="gb2"){
@@ -18,6 +17,7 @@ granice_grup <- function(par, k,rozklad) {
                     shape1 = par["a"], scale = par["b"],
                     shape2 = par["r"], shape3 = par["q"])
   }
+  
   if(rozklad=="pareta"){
     granice <- qpareto(probs[-c(1, length(probs))],
                        par[["alpha"]], par[["x_m"]])
@@ -27,7 +27,7 @@ granice_grup <- function(par, k,rozklad) {
 
 prawdziwe_prawd <- function(x, granice, n) {
   ni <- tabulate(findInterval(x, granice) + 1, nbins = length(granice) + 1)
-  prawd <- ni / n
+  prawd <- ni/n
   return(prawd)
 }
 
@@ -44,13 +44,13 @@ prawd_grup <- function(par, granice,rozklad) {
   return(prawd)
 }
 
-dywergencje <- function(p, g, metody, lambda = 2 / 3) {
+dywergencje <- function(p, g, metody, lambda = 2/3) {
   if (any(!is.finite(g))) return(1e10)
   g_pearson <- pmax(g, 1e-6) # Dla JSD jest problem dla rozkładów pareta z ciężkim ogonem
-  g_pearson <- g_pearson / sum(g_pearson)
+  g_pearson <- g_pearson/sum(g_pearson)
   
   g <- pmax(g, 1e-12) # Dla pearsona jest problem dla rozkładów gb2 z ciężkim ogonem
-  g <- g / sum(g)
+  g <- g/sum(g)
 
   v <- switch(metody,
               KLD     = KL(rbind(p, g), test.na = FALSE, unit = "log"),
@@ -75,7 +75,7 @@ krzywe <- function(par, rozklad, N = 2000) {
   
   p <- (1:N) / N
   qZ <- 1 - Q(p/2) / Q((1 + p)/2)
-  qD <- 1 - Q(p / 2) / Q(1 - p / 2)
+  qD <- 1 - Q(p/2) / Q(1 - p/2)
   return(list(qZ = qZ, qD = qD))
 }
 
@@ -97,7 +97,7 @@ Gini <- function(par,rozklad){
     
     if (!is.finite(a * q) || a * q <= 1) return(NA)
     
-    mu <- b * exp(lbeta(r + 1 / a, q - 1 / a)) / exp(lbeta(r, q))
+    mu <- b * exp(lbeta(r + 1/a, q - 1/a)) / exp(lbeta(r, q))
     
     Q <- function(p) qgb2(p, shape1 = a, scale = b, shape2 = r, shape3 = q)
     f <- function(z) {
@@ -108,7 +108,7 @@ Gini <- function(par,rozklad){
     calka <- tryCatch(integrate(f, 0, 1, subdivisions = 1000, rel.tol = 1e-4)$value,
                       error = function(e) NA)
     
-    G <- (2 / mu) * calka - 1
+    G <- (2/mu) * calka - 1
     return(if (is.finite(G)) G else NA)
   }
   
@@ -117,7 +117,7 @@ Gini <- function(par,rozklad){
     
     if (!is.finite(alpha) || alpha <= 1) return(NA)      
     
-    G <- 1 / (2 * alpha - 1)
+    G <- 1/(2 * alpha - 1)
     return(G)
   }
 }
